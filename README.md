@@ -25,7 +25,7 @@
 - `experiment_runner.py` / `experiment_log.py`：实验与日志
 - `tests/`：离线测试
 - `models/`：PPO/MAPPO 训练权重
-- `logs/`：闭环与对比实验日志
+- `logs/`：本地生成的闭环与对比实验日志（不提交到仓库）
 
 ## 环境
 
