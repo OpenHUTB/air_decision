@@ -1,0 +1,44 @@
+{
+  "methods": [
+    {
+      "name": "proposed",
+      "summary": {
+        "success_rate": 1.0,
+        "avg_D": 0.0,
+        "avg_messages": 10.62,
+        "avg_bytes": 1752.3,
+        "avg_llm_calls": 10.62
+      }
+    },
+    {
+      "name": "periodic_full",
+      "summary": {
+        "success_rate": 1.0,
+        "avg_D": 0.7,
+        "avg_messages": 11.54,
+        "avg_bytes": 1904.1,
+        "avg_llm_calls": 0.0
+      }
+    },
+    {
+      "name": "fixed_threshold",
+      "summary": {
+        "success_rate": 1.0,
+        "avg_D": 0.6999999999999998,
+        "avg_messages": 11.78,
+        "avg_bytes": 1943.7,
+        "avg_llm_calls": 0.0
+      }
+    },
+    {
+      "name": "central_llm",
+      "summary": {
+        "success_rate": 1.0,
+        "avg_D": 0.7,
+        "avg_messages": 9.66,
+        "avg_bytes": 1593.9,
+        "avg_llm_calls": 9.66
+      }
+    }
+  ]
+}

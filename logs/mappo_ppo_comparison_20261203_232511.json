@@ -1,0 +1,18 @@
+{
+  "methods": [
+    {
+      "name": "PPO",
+      "summary": {
+        "success_rate": 1.0,
+        "avg_reward": 23.5790350297866
+      }
+    },
+    {
+      "name": "MAPPO",
+      "summary": {
+        "success_rate": 1.0,
+        "avg_reward": 15.743915905972344
+      }
+    }
+  ]
+}

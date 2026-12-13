@@ -1,0 +1,1999 @@
+{
+  "metadata": {
+    "scenario": "urban_rescue",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "temperature": 0.0,
+    "seed": 42
+  },
+  "records": [
+    {
+      "index": 0,
+      "category": "step",
+      "payload": {
+        "step": 0,
+        "elapsed_s": 7.18,
+        "positions": {
+          "SimpleFlight": [
+            -0.05,
+            -0.05,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            0.0,
+            -0.0,
+            -29.74
+          ],
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": {
+          "model": "qwen2.5:7b-instruct-q4_K_M",
+          "elapsed_s": 7.104,
+          "role_changes": [
+            {
+              "agent": "SimpleFlight2",
+              "new_role": "relay"
+            }
+          ]
+        },
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              3.74,
+              1.32,
+              -25.52
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 0.0
+          },
+          "SimpleFlight2": {
+            "target": [
+              -2.4,
+              3.73,
+              -28.7
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 0.0
+          }
+        }
+      }
+    },
+    {
+      "index": 1,
+      "category": "step",
+      "payload": {
+        "step": 1,
+        "elapsed_s": 7.77,
+        "positions": {
+          "SimpleFlight": [
+            21.97,
+            10.76,
+            -26.99
+          ],
+          "SimpleFlight2": [
+            -10.89,
+            21.8,
+            -28.97
+          ],
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              25.5,
+              10.35,
+              -28.39
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 19.5652
+          },
+          "SimpleFlight2": {
+            "target": [
+              -9.57,
+              18.09,
+              -25.39
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -6.8238
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "category": "step",
+      "payload": {
+        "step": 2,
+        "elapsed_s": 8.36,
+        "positions": {
+          "SimpleFlight": [
+            22.11,
+            10.49,
+            -27.03
+          ],
+          "SimpleFlight2": [
+            -10.55,
+            21.14,
+            -28.65
+          ],
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              19.0,
+              11.21,
+              -29.14
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.5354
+          },
+          "SimpleFlight2": {
+            "target": [
+              -7.58,
+              18.74,
+              -25.66
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 0.2993
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "category": "step",
+      "payload": {
+        "step": 3,
+        "elapsed_s": 8.93,
+        "positions": {
+          "SimpleFlight": [
+            22.24,
+            10.35,
+            -27.2
+          ],
+          "SimpleFlight2": [
+            -9.94,
+            19.71,
+            -27.42
+          ],
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              20.86,
+              14.06,
+              -25.9
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.5512
+          },
+          "SimpleFlight2": {
+            "target": [
+              -8.85,
+              16.23,
+              -25.08
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 1.4671
+          }
+        }
+      }
+    },
+    {
+      "index": 4,
+      "category": "step",
+      "payload": {
+        "step": 4,
+        "elapsed_s": 9.51,
+        "positions": {
+          "SimpleFlight": [
+            22.44,
+            10.32,
+            -27.36
+          ],
+          "SimpleFlight2": [
+            -9.2,
+            18.4,
+            -25.87
+          ],
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              22.73,
+              7.62,
+              -26.97
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.6608
+          },
+          "SimpleFlight2": {
+            "target": [
+              -6.87,
+              14.64,
+              -23.26
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 1.5855
+          }
+        }
+      }
+    },
+    {
+      "index": 5,
+      "category": "step",
+      "payload": {
+        "step": 5,
+        "elapsed_s": 10.1,
+        "positions": {
+          "SimpleFlight": [
+            22.44,
+            10.32,
+            -27.36
+          ],
+          "SimpleFlight2": [
+            -8.17,
+            17.58,
+            -25.52
+          ],
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              20.02,
+              12.46,
+              -27.72
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.5
+          },
+          "SimpleFlight2": {
+            "target": [
+              -5.05,
+              13.82,
+              -22.29
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 0.698
+          }
+        }
+      }
+    },
+    {
+      "index": 6,
+      "category": "step",
+      "payload": {
+        "step": 6,
+        "elapsed_s": 10.69,
+        "positions": {
+          "SimpleFlight": [
+            22.44,
+            10.32,
+            -27.36
+          ],
+          "SimpleFlight2": [
+            -7.62,
+            16.92,
+            -24.74
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              19.24,
+              8.63,
+              -28.13
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.5
+          },
+          "SimpleFlight2": {
+            "target": [
+              -4.33,
+              15.49,
+              -21.09
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 0.6106
+          }
+        }
+      }
+    },
+    {
+      "index": 7,
+      "category": "step",
+      "payload": {
+        "step": 7,
+        "elapsed_s": 11.27,
+        "positions": {
+          "SimpleFlight": [
+            22.44,
+            10.32,
+            -27.36
+          ],
+          "SimpleFlight2": [
+            -6.97,
+            15.71,
+            -23.41
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              21.67,
+              11.26,
+              -28.74
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.5
+          },
+          "SimpleFlight2": {
+            "target": [
+              -4.96,
+              12.81,
+              -20.75
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 1.3489
+          }
+        }
+      }
+    },
+    {
+      "index": 8,
+      "category": "step",
+      "payload": {
+        "step": 8,
+        "elapsed_s": 11.85,
+        "positions": {
+          "SimpleFlight": [
+            22.44,
+            10.32,
+            -27.36
+          ],
+          "SimpleFlight2": [
+            -5.79,
+            14.66,
+            -21.76
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              21.07,
+              8.11,
+              -24.6
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.5
+          },
+          "SimpleFlight2": {
+            "target": [
+              -5.57,
+              14.42,
+              -18.07
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 1.5291
+          }
+        }
+      }
+    },
+    {
+      "index": 9,
+      "category": "step",
+      "payload": {
+        "step": 9,
+        "elapsed_s": 12.44,
+        "positions": {
+          "SimpleFlight": [
+            22.44,
+            10.32,
+            -27.36
+          ],
+          "SimpleFlight2": [
+            -4.45,
+            14.25,
+            -20.85
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              22.13,
+              12.99,
+              -29.09
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.5
+          },
+          "SimpleFlight2": {
+            "target": [
+              -7.52,
+              11.26,
+              -17.46
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 0.6441
+          }
+        }
+      }
+    },
+    {
+      "index": 10,
+      "category": "step",
+      "payload": {
+        "step": 10,
+        "elapsed_s": 13.02,
+        "positions": {
+          "SimpleFlight": [
+            22.23,
+            9.99,
+            -26.48
+          ],
+          "SimpleFlight2": [
+            -4.09,
+            14.12,
+            -19.99
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              22.18,
+              8.96,
+              -24.52
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.5527
+          },
+          "SimpleFlight2": {
+            "target": [
+              -4.45,
+              11.0,
+              -17.76
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 0.0557
+          }
+        }
+      }
+    },
+    {
+      "index": 11,
+      "category": "step",
+      "payload": {
+        "step": 11,
+        "elapsed_s": 13.61,
+        "positions": {
+          "SimpleFlight": [
+            21.76,
+            9.39,
+            -25.54
+          ],
+          "SimpleFlight2": [
+            -4.69,
+            13.95,
+            -18.55
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              23.53,
+              11.55,
+              -28.21
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.7926
+          },
+          "SimpleFlight2": {
+            "target": [
+              -2.04,
+              10.86,
+              -14.73
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.0183
+          }
+        }
+      }
+    },
+    {
+      "index": 12,
+      "category": "step",
+      "payload": {
+        "step": 12,
+        "elapsed_s": 14.2,
+        "positions": {
+          "SimpleFlight": [
+            21.55,
+            9.55,
+            -25.58
+          ],
+          "SimpleFlight2": [
+            -5.48,
+            13.03,
+            -17.68
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              17.64,
+              12.88,
+              -28.22
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.3135
+          },
+          "SimpleFlight2": {
+            "target": [
+              -2.98,
+              9.23,
+              -16.57
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 0.3065
+          }
+        }
+      }
+    },
+    {
+      "index": 13,
+      "category": "step",
+      "payload": {
+        "step": 13,
+        "elapsed_s": 14.77,
+        "positions": {
+          "SimpleFlight": [
+            21.64,
+            9.91,
+            -26.32
+          ],
+          "SimpleFlight2": [
+            -5.15,
+            11.66,
+            -16.32
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              22.72,
+              11.28,
+              -29.68
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 0.0069
+          },
+          "SimpleFlight2": {
+            "target": [
+              -3.21,
+              11.94,
+              -17.36
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 1.161
+          }
+        }
+      }
+    },
+    {
+      "index": 14,
+      "category": "step",
+      "payload": {
+        "step": 14,
+        "elapsed_s": 15.35,
+        "positions": {
+          "SimpleFlight": [
+            21.64,
+            10.69,
+            -26.95
+          ],
+          "SimpleFlight2": [
+            -4.07,
+            10.51,
+            -15.57
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              19.83,
+              13.57,
+              -27.11
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.3042
+          },
+          "SimpleFlight2": {
+            "target": [
+              -1.17,
+              12.43,
+              -14.86
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 1.0805
+          }
+        }
+      }
+    },
+    {
+      "index": 15,
+      "category": "step",
+      "payload": {
+        "step": 15,
+        "elapsed_s": 15.93,
+        "positions": {
+          "SimpleFlight": [
+            21.01,
+            11.57,
+            -27.69
+          ],
+          "SimpleFlight2": [
+            -3.08,
+            9.56,
+            -15.42
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              24.62,
+              11.93,
+              -27.68
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.4371
+          },
+          "SimpleFlight2": {
+            "target": [
+              -1.46,
+              8.35,
+              -15.57
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 0.733
+          }
+        }
+      }
+    },
+    {
+      "index": 16,
+      "category": "step",
+      "payload": {
+        "step": 16,
+        "elapsed_s": 16.5,
+        "positions": {
+          "SimpleFlight": [
+            21.11,
+            11.97,
+            -28.23
+          ],
+          "SimpleFlight2": [
+            -2.58,
+            9.65,
+            -14.83
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              23.93,
+              13.66,
+              -26.59
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.9483
+          },
+          "SimpleFlight2": {
+            "target": [
+              -4.36,
+              6.38,
+              -12.62
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.3736
+          }
+        }
+      }
+    },
+    {
+      "index": 17,
+      "category": "step",
+      "payload": {
+        "step": 17,
+        "elapsed_s": 17.09,
+        "positions": {
+          "SimpleFlight": [
+            21.67,
+            12.02,
+            -27.8
+          ],
+          "SimpleFlight2": [
+            -2.0,
+            10.45,
+            -14.7
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              23.35,
+              10.28,
+              -29.05
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.808
+          },
+          "SimpleFlight2": {
+            "target": [
+              -3.8,
+              8.66,
+              -13.84
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -1.1395
+          }
+        }
+      }
+    },
+    {
+      "index": 18,
+      "category": "step",
+      "payload": {
+        "step": 18,
+        "elapsed_s": 17.68,
+        "positions": {
+          "SimpleFlight": [
+            21.96,
+            12.1,
+            -27.52
+          ],
+          "SimpleFlight2": [
+            -2.04,
+            10.27,
+            -13.94
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              23.76,
+              13.38,
+              -27.6
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.7575
+          },
+          "SimpleFlight2": {
+            "target": [
+              -0.33,
+              11.38,
+              -17.42
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.298
+          }
+        }
+      }
+    },
+    {
+      "index": 19,
+      "category": "step",
+      "payload": {
+        "step": 19,
+        "elapsed_s": 18.26,
+        "positions": {
+          "SimpleFlight": [
+            21.96,
+            12.42,
+            -27.45
+          ],
+          "SimpleFlight2": [
+            -2.59,
+            9.34,
+            -13.47
+          ],
+          "ugv_1": [
+            0.01,
+            -0.01,
+            0.0
+          ]
+        },
+        "roles": {
+          "ugv_1": "confirm",
+          "SimpleFlight": "search",
+          "SimpleFlight2": "relay"
+        },
+        "targets": {
+          "ugv_1": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "SimpleFlight": [
+            19.95,
+            9.95,
+            -27.72
+          ],
+          "SimpleFlight2": [
+            -0.03,
+            -0.03,
+            -13.86
+          ]
+        },
+        "consistency_before": 0.7,
+        "consistency_after": 0.0,
+        "hard_before": false,
+        "hard_after": false,
+        "llm": null,
+        "links": [
+          {
+            "name": "A2A",
+            "type": "A2A",
+            "los": true,
+            "delay_ms": 5.0,
+            "loss_prob": 0.01
+          },
+          {
+            "name": "A2G(SimpleFlight)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.02,
+            "loss_prob": 0.2
+          },
+          {
+            "name": "A2G(SimpleFlight2)",
+            "type": "A2G",
+            "los": false,
+            "delay_ms": 50.03,
+            "loss_prob": 0.2
+          }
+        ],
+        "message_sent": true,
+        "message_bytes": 165,
+        "policy": {
+          "SimpleFlight": {
+            "target": [
+              20.32,
+              15.41,
+              -29.27
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": -0.7459
+          },
+          "SimpleFlight2": {
+            "target": [
+              -0.88,
+              6.12,
+              -14.16
+            ],
+            "speed": 4.0,
+            "reason": "ppo",
+            "reward": 0.2733
+          }
+        }
+      }
+    }
+  ]
+}
