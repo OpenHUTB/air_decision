@@ -181,7 +181,7 @@ class CarlaMethodRunner:
         best = None
         best_score = 0.0
         for name in ("SimpleFlight", "SimpleFlight2"):
-            for new_role in ("relay", "confirm"):
+            for new_role in ("relay",):
                 candidate = dict(roles)
                 candidate[name] = new_role
                 if check_hard_constraints(states, candidate, weights):

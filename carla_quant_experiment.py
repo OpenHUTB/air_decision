@@ -150,10 +150,10 @@ def main() -> None:
         report = run_quant(
             runner,
             weights=FusionWeights(
-                w_consistency=0.6,
-                w_comm=0.25,
-                w_energy=0.15,
-                energy_per_meter=0.005,
+                w_consistency=0.7,
+                w_comm=0.2,
+                w_energy=0.1,
+                energy_per_meter=0.001,
             ),
             scenario=default_scenario(),
         )
