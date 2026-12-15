@@ -109,6 +109,7 @@ def score_decision(
     bytes_sent: float,
     energy_consumed: float,
     weights: FusionWeights,
+    link_cost: float = 0.0,
 ) -> float:
     """决策评分 = 一致性收益 - 通信代价 - 能耗代价。
 
@@ -119,6 +120,7 @@ def score_decision(
         weights.w_consistency * delta_d
         - weights.w_comm * normalize_comm(bytes_sent, weights)
         - weights.w_energy * energy_consumed
+        - link_cost
     )
 
 

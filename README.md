@@ -22,10 +22,12 @@
 - `channel.py`：A2A/A2G/G2G 逻辑通信模型
 - `ppo.py` / `mappo.py`：低层控制基线
 - `coordination.py`：多智能体角色与协同
+- `quant_experiment.py`：四种高层通信/决策方法的离线量化对比
 - `rescue_task_demo.py`：救援任务示例
 - `experiment_runner.py` / `experiment_log.py`：实验与日志
 - `tests/`：离线测试
 - `models/`：PPO/MAPPO 训练权重
+- `results/`：量化对比结果表
 - `logs/`：本地生成的闭环与对比实验日志（不提交到仓库）
 
 ## 环境
@@ -42,3 +44,13 @@ python main.py
 ```
 
 真实闭环需要先启动 CarlaAir（CARLA 2000 端口、AirSim 41451 端口）和 Ollama 的 Qwen2.5-7B。
+
+## 量化对比
+
+```bash
+python quant_experiment.py
+```
+
+生成 `results/method_comparison.csv` 和 `results/method_comparison.md`。
+该脚本目前在 Mock 离线场景下对比四种方法，用于第 3 章的初步量化论证；
+正式结论需在 CarlaAir 中重复多轮实验。

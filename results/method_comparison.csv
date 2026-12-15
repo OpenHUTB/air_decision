@@ -1,0 +1,5 @@
+name,samples,success_rate,avg_steps,avg_final_D,avg_D,avg_llm_calls,avg_messages,avg_bytes,avg_energy,avg_relay_link_loss
+proposed,50,1.0,15.92,0.0,0.0,1.0,1.0,165.0,0.478,0.05
+central_llm,50,1.0,23.2,0.0,0.0,23.2,46.4,7656.0,0.696,0.05
+periodic_full,50,1.0,21.32,0.7,0.7,0.0,42.64,7035.6,0.64,
+fixed_threshold,50,1.0,23.2,0.0,0.0,1.0,1.0,165.0,0.696,0.05

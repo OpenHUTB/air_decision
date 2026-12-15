@@ -36,6 +36,11 @@ class SceneFusionTest(unittest.TestCase):
         worse = score_decision(0.1, 1650.0, 2.0, self.weights)
         self.assertGreater(good, worse)
 
+    def test_score_decision_penalizes_bad_link(self) -> None:
+        good_link = score_decision(0.7, 165.0, 0.1, self.weights, link_cost=0.01)
+        bad_link = score_decision(0.7, 165.0, 0.1, self.weights, link_cost=0.8)
+        self.assertGreater(good_link, bad_link)
+
     def test_agent_feature_is_numeric(self) -> None:
         feature = agent_scene_feature(
             self.states["SimpleFlight"],
