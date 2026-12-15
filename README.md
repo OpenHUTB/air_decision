@@ -18,6 +18,7 @@
 
 - `carla_air_env.py`：CarlaAir 真实仿真适配器
 - `decision.py`：意图构建/压缩、一致性损失、事件触发、大模型协商
+- `scene_fusion.py`：场景特征融合与决策评分（一致性收益 vs 通信/能耗代价）
 - `channel.py`：A2A/A2G/G2G 逻辑通信模型
 - `ppo.py` / `mappo.py`：低层控制基线
 - `coordination.py`：多智能体角色与协同
