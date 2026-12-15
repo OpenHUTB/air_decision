@@ -301,6 +301,19 @@ class CarlaMethodRunner:
                 totals["llm_calls"] += 1
                 totals["messages"] += 2
                 totals["bytes"] += 330
+                relay_name = next(
+                    (
+                        name
+                        for name, role in roles.items()
+                        if role == "relay"
+                    ),
+                    None,
+                )
+                if relay_name is not None:
+                    link = links.get((relay_name, "ugv_1"))
+                    relay_link_loss = (
+                        link.loss_prob if link is not None else None
+                    )
             elif method == "periodic_full":
                 totals["messages"] += 2
                 totals["bytes"] += 330
@@ -338,6 +351,19 @@ class CarlaMethodRunner:
                     if plan is not None:
                         roles = plan
                         negotiated = True
+                        relay_name = next(
+                            (
+                                name
+                                for name, role in roles.items()
+                                if role == "relay"
+                            ),
+                            None,
+                        )
+                        if relay_name is not None:
+                            link = links.get((relay_name, "ugv_1"))
+                            relay_link_loss = (
+                                link.loss_prob if link is not None else None
+                            )
                         totals["llm_calls"] += 1
                         totals["messages"] += 1
                         totals["bytes"] += 165
@@ -383,5 +409,6 @@ class CarlaMethodRunner:
                 if relay_link_loss is not None
                 else None
             ),
+            "roles": dict(roles),
             "steps": steps,
         }
