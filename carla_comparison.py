@@ -134,6 +134,7 @@ class CarlaMethodRunner:
         links: dict,
         weights: FusionWeights,
         targets: dict[str, list[float]],
+        require_positive_score: bool = True,
     ) -> dict[str, str] | None:
         candidate = dict(roles)
         for change in changes:
@@ -155,7 +156,17 @@ class CarlaMethodRunner:
             None,
         )
         link_cost = self._link_cost(links, relay_name) if relay_name else 0.0
-        if score_decision(delta_d, bytes_sent, energy, weights, link_cost) <= 0.0:
+        if (
+            require_positive_score
+            and score_decision(
+                delta_d,
+                bytes_sent,
+                energy,
+                weights,
+                link_cost,
+            )
+            <= 0.0
+        ):
             return None
         return candidate
 
@@ -337,6 +348,7 @@ class CarlaMethodRunner:
                             links,
                             weights,
                             targets,
+                            require_positive_score=False,
                         )
                     except Exception:
                         plan = None
