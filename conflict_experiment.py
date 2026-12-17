@@ -92,6 +92,7 @@ def run_episode(
     d_sum = 0.0
     energy_consumed = 0.0
     relay_link_loss: float | None = None
+    relay_agent: str | None = None
     steps = 0
     success = False
 
@@ -133,6 +134,7 @@ def run_episode(
                         best_uav = uav
                 if best_roles is not None and best_uav is not None:
                     roles = best_roles
+                    relay_agent = best_uav
                     relay_link_loss = links[(best_uav, "ugv_1")].loss_prob
                     negotiated = True
                     llm_calls += 1
@@ -140,6 +142,7 @@ def run_episode(
                     bytes_sent += 165
         elif method == "central_llm":
             roles["uav_b"] = "relay"
+            relay_agent = "uav_b"
             relay_link_loss = links[("uav_b", "ugv_1")].loss_prob
             negotiated = True
             llm_calls += 1
@@ -151,6 +154,7 @@ def run_episode(
         elif method == "fixed_threshold":
             if not negotiated:
                 roles["uav_b"] = "relay"
+                relay_agent = "uav_b"
                 relay_link_loss = links[("uav_b", "ugv_1")].loss_prob
                 negotiated = True
                 llm_calls += 1
@@ -193,6 +197,7 @@ def run_episode(
         "bytes": bytes_sent,
         "energy": round(energy_consumed, 3),
         "relay_link_loss": round(relay_link_loss, 3) if relay_link_loss is not None else None,
+        "relay_agent": relay_agent,
         "roles": dict(roles),
     }
 

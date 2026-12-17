@@ -34,6 +34,11 @@ class ConflictExperimentTest(unittest.TestCase):
         episode = run_episode("proposed", seed=0, weights=self.weights, max_steps=5)
         self.assertGreater(int(episode["steps"]), 1)
 
+    def test_proposed_records_relay_agent(self):
+        episode = run_episode("proposed", seed=3, weights=self.weights, max_steps=10)
+        self.assertIn(episode["relay_agent"], {"uav_a", "uav_b", "uav_c", None})
+        self.assertIsNotNone(episode["relay_agent"])
+
 
 if __name__ == "__main__":
     unittest.main()
