@@ -68,12 +68,13 @@ def run_episode(
     max_steps: int = MAX_STEPS,
 ) -> dict[str, object]:
     scenario = scenario or default_scenario()
+    scenario.obstacles = list(scenario.obstacles) + [(18.0, 1.0, 0.0, 26.0, 9.0, 40.0)]
     rng = random.Random(seed)
     positions = {
         "uav_a": [rng.uniform(-5, 5), rng.uniform(-5, 5), 30.0],
-        "uav_b": [rng.uniform(55, 65), rng.uniform(5, 15), 30.0],
+        "uav_b": [60.0, 10.0, 30.0],
         "uav_c": [rng.uniform(20, 30), rng.uniform(45, 55), 30.0],
-        "ugv_1": [rng.uniform(-5, 5), rng.uniform(-5, 5), 0.0],
+        "ugv_1": [0.0, 0.0, 0.0],
     }
     battery = {name: 100.0 for name in positions}
     targets = {
@@ -141,10 +142,11 @@ def run_episode(
                     messages += 1
                     bytes_sent += 165
         elif method == "central_llm":
-            roles["uav_b"] = "relay"
-            relay_agent = "uav_b"
-            relay_link_loss = links[("uav_b", "ugv_1")].loss_prob
-            negotiated = True
+            if not negotiated:
+                roles["uav_b"] = "relay"
+                relay_agent = "uav_b"
+                relay_link_loss = links[("uav_b", "ugv_1")].loss_prob
+                negotiated = True
             llm_calls += 1
             messages += 3
             bytes_sent += 495
