@@ -202,6 +202,7 @@ class CarlaMethodRunner:
         weights: FusionWeights | None = None,
         scenario=None,
         force_relay: bool = False,
+        no_llm: bool = False,
     ) -> dict[str, object]:
         weights = weights or FusionWeights(
             w_consistency=0.6,
@@ -231,10 +232,14 @@ class CarlaMethodRunner:
 
             if method == "proposed":
                 if not negotiated:
+                    used_llm = False
                     try:
-                        context = build_scene_context(states, roles, targets, links)
-                        result = self.llm_negotiator.negotiate(context, known_agents=known_agents)
-                        changes = result.get("role_changes", [])
+                        changes = []
+                        if not no_llm:
+                            context = build_scene_context(states, roles, targets, links)
+                            result = self.llm_negotiator.negotiate(context, known_agents=known_agents)
+                            changes = result.get("role_changes", [])
+                            used_llm = True
                     except Exception:
                         changes = []
                     plan = self._validate_plan(changes, states, roles, links, weights, targets)
@@ -255,20 +260,25 @@ class CarlaMethodRunner:
                         if relay_name is not None:
                             link = links.get((relay_name, self.ground_name))
                             relay_link_loss = link.loss_prob if link is not None else None
-                        totals["llm_calls"] += 1
+                        if used_llm:
+                            totals["llm_calls"] += 1
                         totals["messages"] += 1
                         totals["bytes"] += 165
             elif method == "central_llm":
+                used_llm = False
                 try:
-                    context = build_scene_context(states, roles, targets, links)
-                    result = self.llm_negotiator.negotiate(context, known_agents=known_agents)
-                    for change in result.get("role_changes", []):
-                        if change.get("agent") in roles:
-                            roles[change["agent"]] = change["new_role"]
-                    negotiated = True
+                    if not no_llm:
+                        context = build_scene_context(states, roles, targets, links)
+                        result = self.llm_negotiator.negotiate(context, known_agents=known_agents)
+                        for change in result.get("role_changes", []):
+                            if change.get("agent") in roles:
+                                roles[change["agent"]] = change["new_role"]
+                        negotiated = True
+                        used_llm = True
                 except Exception:
                     pass
-                totals["llm_calls"] += 1
+                if used_llm:
+                    totals["llm_calls"] += 1
                 totals["messages"] += self.full_messages
                 totals["bytes"] += self.full_bytes
                 relay_name = next(
@@ -283,18 +293,22 @@ class CarlaMethodRunner:
                 totals["bytes"] += self.full_bytes
             elif method == "fixed_threshold":
                 if not negotiated and loss > 0.5:
+                    used_llm = False
                     try:
-                        context = build_scene_context(states, roles, targets, links)
-                        result = self.llm_negotiator.negotiate(context, known_agents=known_agents)
-                        plan = self._validate_plan(
-                            result.get("role_changes", []),
-                            states,
-                            roles,
-                            links,
-                            weights,
-                            targets,
-                            require_positive_score=False,
-                        )
+                        plan = None
+                        if not no_llm:
+                            context = build_scene_context(states, roles, targets, links)
+                            result = self.llm_negotiator.negotiate(context, known_agents=known_agents)
+                            plan = self._validate_plan(
+                                result.get("role_changes", []),
+                                states,
+                                roles,
+                                links,
+                                weights,
+                                targets,
+                                require_positive_score=False,
+                            )
+                            used_llm = True
                     except Exception:
                         plan = None
                     if force_relay and (
@@ -314,7 +328,8 @@ class CarlaMethodRunner:
                         if relay_name is not None:
                             link = links.get((relay_name, self.ground_name))
                             relay_link_loss = link.loss_prob if link is not None else None
-                        totals["llm_calls"] += 1
+                        if used_llm:
+                            totals["llm_calls"] += 1
                         totals["messages"] += 1
                         totals["bytes"] += 165
 

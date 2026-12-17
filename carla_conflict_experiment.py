@@ -92,7 +92,7 @@ def main():
             steps=STEPS,
             weights=weights,
             scenario=default_scenario(),
-            run_kwargs={"force_relay": True},
+            run_kwargs={"force_relay": True, "no_llm": True},
         )
     finally:
         world.land_all()
