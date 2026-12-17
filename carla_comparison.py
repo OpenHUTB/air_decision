@@ -201,6 +201,7 @@ class CarlaMethodRunner:
         steps: int = 10,
         weights: FusionWeights | None = None,
         scenario=None,
+        force_relay: bool = False,
     ) -> dict[str, object]:
         weights = weights or FusionWeights(
             w_consistency=0.6,
@@ -237,7 +238,12 @@ class CarlaMethodRunner:
                     except Exception:
                         changes = []
                     plan = self._validate_plan(changes, states, roles, links, weights, targets)
-                    if plan is None:
+                    if force_relay and (
+                        plan is None
+                        or not any(role == "relay" for role in plan.values())
+                    ):
+                        plan = self._fallback_plan(states, roles, links, weights, targets)
+                    elif plan is None:
                         plan = self._fallback_plan(states, roles, links, weights, targets)
                     if plan is not None:
                         roles = plan
@@ -291,7 +297,12 @@ class CarlaMethodRunner:
                         )
                     except Exception:
                         plan = None
-                    if plan is None:
+                    if force_relay and (
+                        plan is None
+                        or not any(role == "relay" for role in plan.values())
+                    ):
+                        plan = self._fallback_plan(states, roles, links, weights, targets)
+                    elif plan is None:
                         plan = self._fallback_plan(states, roles, links, weights, targets)
                     if plan is not None:
                         roles = plan

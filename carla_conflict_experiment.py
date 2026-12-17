@@ -86,6 +86,7 @@ def main():
                 energy_per_meter=0.001,
             ),
             scenario=default_scenario(),
+            run_kwargs={"force_relay": True},
         )
     finally:
         world.land_all()

@@ -64,6 +64,7 @@ def run_quant(
     steps: int = STEPS,
     weights: FusionWeights | None = None,
     scenario=None,
+    run_kwargs: dict | None = None,
 ) -> dict[str, object]:
     weights = weights or FusionWeights(
         w_consistency=0.6,
@@ -74,7 +75,13 @@ def run_quant(
     rows: list[dict[str, object]] = []
     for method in METHODS:
         records = [
-            runner.run(method, steps=steps, weights=weights, scenario=scenario)
+            runner.run(
+                method,
+                steps=steps,
+                weights=weights,
+                scenario=scenario,
+                **(run_kwargs or {}),
+            )
             for _ in seeds
         ]
         rows.append({"name": method, **summarize(records)})
