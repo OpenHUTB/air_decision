@@ -45,24 +45,34 @@ def build_record(method, step, positions, D, messages, bytes_sent, llm_calls):
 
 
 class CarlaMethodRunner:
-    def __init__(self, world, ppo_policy, llm_negotiator):
+    def __init__(
+        self,
+        world,
+        ppo_policy,
+        llm_negotiator,
+        drone_names=("SimpleFlight", "SimpleFlight2"),
+        ground_name="ugv_1",
+    ):
         self.world = world
         self.ppo_policy = ppo_policy
         self.llm_negotiator = llm_negotiator
+        self.drone_names = tuple(drone_names)
+        self.ground_name = ground_name
+        self.full_messages = len(self.drone_names)
+        self.full_bytes = self.full_messages * 165
 
     def _targets(self, states: dict) -> dict[str, list[float]]:
-        return {
-            "SimpleFlight": [
-                states["SimpleFlight"].position[0] + 10.0,
-                states["SimpleFlight"].position[1],
-                states["SimpleFlight"].position[2],
-            ],
-            "SimpleFlight2": [
-                states["SimpleFlight2"].position[0],
-                states["SimpleFlight2"].position[1] + 10.0,
-                states["SimpleFlight2"].position[2],
-            ],
-        }
+        targets = {}
+        for index, name in enumerate(self.drone_names):
+            state = states[name]
+            dx = 10.0 if index % 2 == 0 else 0.0
+            dy = 10.0 if index % 2 == 1 else 0.0
+            targets[name] = [
+                state.position[0] + dx,
+                state.position[1] + dy,
+                state.position[2],
+            ]
+        return targets
 
     def _role_target(
         self,
@@ -74,36 +84,35 @@ class CarlaMethodRunner:
         if role == "search":
             return targets[name]
         if role == "relay":
-            other = "SimpleFlight2" if name == "SimpleFlight" else "SimpleFlight"
+            other = next(item for item in self.drone_names if item != name)
             a = states[other].position
-            b = states["ugv_1"].position
+            b = states[self.ground_name].position
             return [round((a[i] + b[i]) / 2.0, 2) for i in range(3)]
         if role == "confirm":
-            return list(states["ugv_1"].position)
+            return list(states[self.ground_name].position)
         return [0.0, 0.0, -20.0]
 
-    def _links(
-        self,
-        states: dict,
-        scenario,
-        seed: int,
-    ) -> dict:
+    def _links(self, states: dict, scenario, seed: int) -> dict:
         provider = None
         if hasattr(self.world, "make_los_provider"):
             provider = self.world.make_los_provider()
         channel = ChannelNetwork(scenario, seed=seed, los_provider=provider)
-        pairs = [
-            (("SimpleFlight", "SimpleFlight2"), "A2A"),
-            (("SimpleFlight", "ugv_1"), "A2G"),
-            (("SimpleFlight2", "ugv_1"), "A2G"),
-        ]
         links = {}
-        for (left, right), link_type in pairs:
-            if left in states and right in states:
-                links[(left, right)] = channel.link_state(
-                    states[left].position,
-                    states[right].position,
-                    link_type,
+        for left_index in range(len(self.drone_names)):
+            for right_index in range(left_index + 1, len(self.drone_names)):
+                pair = (self.drone_names[left_index], self.drone_names[right_index])
+                if pair[0] in states and pair[1] in states:
+                    links[pair] = channel.link_state(
+                        states[pair[0]].position,
+                        states[pair[1]].position,
+                        "A2A",
+                    )
+            pair = (self.drone_names[left_index], self.ground_name)
+            if pair[0] in states and pair[1] in states:
+                links[pair] = channel.link_state(
+                    states[pair[0]].position,
+                    states[pair[1]].position,
+                    "A2G",
                 )
         return links
 
@@ -115,13 +124,13 @@ class CarlaMethodRunner:
         weights: FusionWeights,
     ) -> float:
         total = 0.0
-        for name in ("SimpleFlight", "SimpleFlight2"):
+        for name in self.drone_names:
             target = self._role_target(name, roles[name], states, targets)
             total += math.dist(states[name].position, target) * weights.energy_per_meter
         return total
 
     def _link_cost(self, links: dict, relay_name: str) -> float:
-        link = links.get((relay_name, "ugv_1"))
+        link = links.get((relay_name, self.ground_name))
         if link is None:
             return 0.0
         return 0.15 * link.loss_prob + 0.05 * link.delay_ms / 50.0
@@ -158,14 +167,7 @@ class CarlaMethodRunner:
         link_cost = self._link_cost(links, relay_name) if relay_name else 0.0
         if (
             require_positive_score
-            and score_decision(
-                delta_d,
-                bytes_sent,
-                energy,
-                weights,
-                link_cost,
-            )
-            <= 0.0
+            and score_decision(delta_d, bytes_sent, energy, weights, link_cost) <= 0.0
         ):
             return None
         return candidate
@@ -180,29 +182,17 @@ class CarlaMethodRunner:
     ) -> dict[str, str] | None:
         best = None
         best_score = 0.0
-        for name in ("SimpleFlight", "SimpleFlight2"):
-            for new_role in ("relay",):
-                candidate = dict(roles)
-                candidate[name] = new_role
-                if check_hard_constraints(states, candidate, weights):
-                    continue
-                energy = self._energy_for_roles(
-                    states,
-                    candidate,
-                    targets,
-                    weights,
-                )
-                link_cost = self._link_cost(links, name)
-                score = score_decision(
-                    0.7,
-                    165.0,
-                    energy,
-                    weights,
-                    link_cost,
-                )
-                if score > best_score:
-                    best_score = score
-                    best = candidate
+        for name in self.drone_names:
+            candidate = dict(roles)
+            candidate[name] = "relay"
+            if check_hard_constraints(states, candidate, weights):
+                continue
+            energy = self._energy_for_roles(states, candidate, targets, weights)
+            link_cost = self._link_cost(links, name)
+            score = score_decision(0.7, 165.0, energy, weights, link_cost)
+            if score > best_score:
+                best_score = score
+                best = candidate
         return best
 
     def run(
@@ -220,11 +210,8 @@ class CarlaMethodRunner:
         )
         scenario = scenario or default_scenario()
         negotiated = False
-        roles = {
-            "SimpleFlight": "search",
-            "SimpleFlight2": "search",
-            "ugv_1": "confirm",
-        }
+        roles = {name: "search" for name in self.drone_names}
+        roles[self.ground_name] = "confirm"
         totals = {
             "messages": 0,
             "bytes": 0,
@@ -233,6 +220,7 @@ class CarlaMethodRunner:
             "energy": 0.0,
         }
         relay_link_loss: float | None = None
+        known_agents = set(self.drone_names)
 
         for step in range(steps):
             states = self.world.carla_states()
@@ -243,66 +231,31 @@ class CarlaMethodRunner:
             if method == "proposed":
                 if not negotiated:
                     try:
-                        context = build_scene_context(
-                            states,
-                            roles,
-                            targets,
-                            links,
-                        )
-                        result = self.llm_negotiator.negotiate(
-                            context,
-                            known_agents={"SimpleFlight", "SimpleFlight2"},
-                        )
+                        context = build_scene_context(states, roles, targets, links)
+                        result = self.llm_negotiator.negotiate(context, known_agents=known_agents)
                         changes = result.get("role_changes", [])
                     except Exception:
                         changes = []
-                    plan = self._validate_plan(
-                        changes,
-                        states,
-                        roles,
-                        links,
-                        weights,
-                        targets,
-                    )
+                    plan = self._validate_plan(changes, states, roles, links, weights, targets)
                     if plan is None:
-                        plan = self._fallback_plan(
-                            states,
-                            roles,
-                            links,
-                            weights,
-                            targets,
-                        )
+                        plan = self._fallback_plan(states, roles, links, weights, targets)
                     if plan is not None:
                         roles = plan
                         negotiated = True
                         relay_name = next(
-                            (
-                                name
-                                for name, role in roles.items()
-                                if role == "relay"
-                            ),
+                            (name for name, role in roles.items() if role == "relay"),
                             None,
                         )
                         if relay_name is not None:
-                            link = links.get((relay_name, "ugv_1"))
-                            relay_link_loss = (
-                                link.loss_prob if link is not None else None
-                            )
+                            link = links.get((relay_name, self.ground_name))
+                            relay_link_loss = link.loss_prob if link is not None else None
                         totals["llm_calls"] += 1
                         totals["messages"] += 1
                         totals["bytes"] += 165
             elif method == "central_llm":
                 try:
-                    context = build_scene_context(
-                        states,
-                        roles,
-                        targets,
-                        links,
-                    )
-                    result = self.llm_negotiator.negotiate(
-                        context,
-                        known_agents={"SimpleFlight", "SimpleFlight2"},
-                    )
+                    context = build_scene_context(states, roles, targets, links)
+                    result = self.llm_negotiator.negotiate(context, known_agents=known_agents)
                     for change in result.get("role_changes", []):
                         if change.get("agent") in roles:
                             roles[change["agent"]] = change["new_role"]
@@ -310,37 +263,23 @@ class CarlaMethodRunner:
                 except Exception:
                     pass
                 totals["llm_calls"] += 1
-                totals["messages"] += 2
-                totals["bytes"] += 330
+                totals["messages"] += self.full_messages
+                totals["bytes"] += self.full_bytes
                 relay_name = next(
-                    (
-                        name
-                        for name, role in roles.items()
-                        if role == "relay"
-                    ),
+                    (name for name, role in roles.items() if role == "relay"),
                     None,
                 )
                 if relay_name is not None:
-                    link = links.get((relay_name, "ugv_1"))
-                    relay_link_loss = (
-                        link.loss_prob if link is not None else None
-                    )
+                    link = links.get((relay_name, self.ground_name))
+                    relay_link_loss = link.loss_prob if link is not None else None
             elif method == "periodic_full":
-                totals["messages"] += 2
-                totals["bytes"] += 330
+                totals["messages"] += self.full_messages
+                totals["bytes"] += self.full_bytes
             elif method == "fixed_threshold":
                 if not negotiated and loss > 0.5:
                     try:
-                        context = build_scene_context(
-                            states,
-                            roles,
-                            targets,
-                            links,
-                        )
-                        result = self.llm_negotiator.negotiate(
-                            context,
-                            known_agents={"SimpleFlight", "SimpleFlight2"},
-                        )
+                        context = build_scene_context(states, roles, targets, links)
+                        result = self.llm_negotiator.negotiate(context, known_agents=known_agents)
                         plan = self._validate_plan(
                             result.get("role_changes", []),
                             states,
@@ -353,34 +292,22 @@ class CarlaMethodRunner:
                     except Exception:
                         plan = None
                     if plan is None:
-                        plan = self._fallback_plan(
-                            states,
-                            roles,
-                            links,
-                            weights,
-                            targets,
-                        )
+                        plan = self._fallback_plan(states, roles, links, weights, targets)
                     if plan is not None:
                         roles = plan
                         negotiated = True
                         relay_name = next(
-                            (
-                                name
-                                for name, role in roles.items()
-                                if role == "relay"
-                            ),
+                            (name for name, role in roles.items() if role == "relay"),
                             None,
                         )
                         if relay_name is not None:
-                            link = links.get((relay_name, "ugv_1"))
-                            relay_link_loss = (
-                                link.loss_prob if link is not None else None
-                            )
+                            link = links.get((relay_name, self.ground_name))
+                            relay_link_loss = link.loss_prob if link is not None else None
                         totals["llm_calls"] += 1
                         totals["messages"] += 1
                         totals["bytes"] += 165
 
-            for name in ("SimpleFlight", "SimpleFlight2"):
+            for name in self.drone_names:
                 target = self._role_target(name, roles[name], states, targets)
                 observation = [
                     target[0] - states[name].position[0],
@@ -403,12 +330,7 @@ class CarlaMethodRunner:
                 self.world.move_drone(name, output.target, output.speed)
 
             totals["D"] += loss
-            totals["energy"] += self._energy_for_roles(
-                states,
-                roles,
-                targets,
-                weights,
-            )
+            totals["energy"] += self._energy_for_roles(states, roles, targets, weights)
 
         return {
             "llm_calls": totals["llm_calls"],
@@ -417,9 +339,7 @@ class CarlaMethodRunner:
             "avg_D": round(totals["D"] / max(steps, 1), 3),
             "avg_energy": round(totals["energy"] / max(steps, 1), 3),
             "relay_link_loss": (
-                round(relay_link_loss, 3)
-                if relay_link_loss is not None
-                else None
+                round(relay_link_loss, 3) if relay_link_loss is not None else None
             ),
             "roles": dict(roles),
             "steps": steps,
