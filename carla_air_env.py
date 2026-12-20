@@ -151,12 +151,11 @@ class CarlaAirWorld:
 
     @staticmethod
     def _ned_to_carla(pos) -> list[float]:
-        # AirSim 使用 NED 坐标。具体换算需用 air_ground_sync.py 核对。
-        return [pos.x_val, -pos.y_val, -pos.z_val]
+        return ned_to_carla([pos.x_val, pos.y_val, pos.z_val])
 
     @staticmethod
     def _carla_to_ned(pos: list[float]) -> list[float]:
-        return [pos[0], -pos[1], -pos[2]]
+        return [pos[0] + 172.20, pos[1] - 183.86, 27.45 - pos[2]]
 
     def drone_state(self, name: str) -> AgentState:
         client = self.drone_clients[name]
