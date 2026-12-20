@@ -59,9 +59,15 @@ def write_report(report: dict[str, object], results_dir: Path | None = None):
 
 def main():
     world = CarlaAirWorld(drone_names=DRONES)
+    print("connecting ...", flush=True)
     world.connect()
+    print("connected", flush=True)
+    print("spawning ground vehicle ...", flush=True)
     world.spawn_test_vehicle()
+    print("ground vehicle spawned", flush=True)
+    print("taking off ...", flush=True)
     world.takeoff_all()
+    print("takeoff done", flush=True)
 
     network = PPONetwork(9, 3, 64, seed=0)
     load_ppo_weights(network, Path(__file__).parent / "models" / "ppo_0.npz")
@@ -88,6 +94,7 @@ def main():
             run_kwargs={"force_relay": True},
         )
     finally:
+        print("landing ...", flush=True)
         world.land_all()
         world.destroy_test_vehicle()
 
