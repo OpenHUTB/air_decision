@@ -58,6 +58,7 @@ class CarlaMethodRunner:
         self.llm_negotiator = llm_negotiator
         self.drone_names = tuple(drone_names)
         self.ground_name = ground_name
+        self.confirm_target = [40.0, 15.0, 0.0]
         self.full_messages = len(self.drone_names)
         self.full_bytes = self.full_messages * 165
 
@@ -88,7 +89,7 @@ class CarlaMethodRunner:
             b = states[self.ground_name].position
             return [round((a[i] + b[i]) / 2.0, 2) for i in range(3)]
         if role == "confirm":
-            return list(states[self.ground_name].position)
+            return list(self.confirm_target)
         return [0.0, 0.0, -20.0]
 
     def _links(self, states: dict, scenario, seed: int) -> dict:
