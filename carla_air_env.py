@@ -246,6 +246,32 @@ class CarlaAirWorld:
         finally:
             vehicle.apply_control(carla.VehicleControl(brake=1.0))
 
+    def move_vehicle_toward(
+        self,
+        target: list[float],
+        speed: float = 3.0,
+    ) -> None:
+        import math
+
+        import carla
+
+        vehicle = self.get_vehicle()
+        transform = vehicle.get_transform()
+        loc = transform.location
+        dx = target[0] - loc.x
+        dy = target[1] - loc.y
+        distance = math.sqrt(dx * dx + dy * dy)
+        if distance < 2.0:
+            vehicle.apply_control(carla.VehicleControl(throttle=0.0, brake=1.0))
+            return
+        desired_yaw = math.degrees(math.atan2(dy, dx))
+        current_yaw = transform.rotation.yaw
+        error = (desired_yaw - current_yaw + 180.0) % 360.0 - 180.0
+        steer = max(-1.0, min(1.0, error / 60.0))
+        vehicle.apply_control(
+            carla.VehicleControl(throttle=0.5, steer=steer, brake=0.0)
+        )
+
     def ground_moved(
         self,
         reference: list[float],

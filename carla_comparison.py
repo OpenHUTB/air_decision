@@ -61,16 +61,15 @@ class CarlaMethodRunner:
         self.full_messages = len(self.drone_names)
         self.full_bytes = self.full_messages * 165
 
-    def _targets(self, states: dict) -> dict[str, list[float]]:
+    def _targets(self, states: dict, scenario=None) -> dict[str, list[float]]:
         targets = {}
+        scenario = scenario or default_scenario()
         for index, name in enumerate(self.drone_names):
-            state = states[name]
-            dx = 10.0 if index % 2 == 0 else 0.0
-            dy = 10.0 if index % 2 == 1 else 0.0
+            task = scenario.targets[index % len(scenario.targets)]
             targets[name] = [
-                state.position[0] + dx,
-                state.position[1] + dy,
-                state.position[2],
+                task[0],
+                task[1],
+                states[name].position[2],
             ]
         return targets
 
@@ -226,7 +225,7 @@ class CarlaMethodRunner:
 
         for step in range(steps):
             states = self.world.carla_states()
-            targets = self._targets(states)
+            targets = self._targets(states, scenario)
             links = self._links(states, scenario, step)
             loss = 0.0 if negotiated else 0.7
 
@@ -335,25 +334,16 @@ class CarlaMethodRunner:
 
             for name in self.drone_names:
                 target = self._role_target(name, roles[name], states, targets)
-                observation = [
-                    target[0] - states[name].position[0],
-                    target[1] - states[name].position[1],
-                    target[2] - states[name].position[2],
-                    1.0,
-                    1.0 if roles[name] == "search" else 0.5,
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                ]
-                output = self.ppo_policy.act(
-                    {
-                        "agent": states[name],
-                        "target": target,
-                        "observation": observation,
-                    }
+                self.world.move_drone(name, target, 4.0)
+
+            if hasattr(self.world, "move_vehicle_toward"):
+                ground_target = self._role_target(
+                    self.ground_name,
+                    roles.get(self.ground_name, "confirm"),
+                    states,
+                    targets,
                 )
-                self.world.move_drone(name, output.target, output.speed)
+                self.world.move_vehicle_toward(ground_target)
 
             totals["D"] += loss
             totals["energy"] += self._energy_for_roles(states, roles, targets, weights)
