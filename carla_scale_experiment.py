@@ -24,7 +24,7 @@ DRONES = (
 )
 
 ROAD_Y = 69.7
-DRONE_ALT = 45.0
+DRONE_ALT = 100.0
 INITIAL_X = [-8.0, 2.0, 12.0, 22.0, 32.0]
 TARGET_X = [24.0, 40.0, 56.0, 72.0, 88.0]
 
