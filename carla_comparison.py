@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import time
 
 from channel import ChannelNetwork
 from config import default_scenario
@@ -93,7 +94,7 @@ class CarlaMethodRunner:
             return [
                 round((a[0] + b[0]) / 2.0, 2),
                 round((a[1] + b[1]) / 2.0, 2),
-                self.safe_altitude + 8.0,
+                states[name].position[2],
             ]
         if role == "confirm":
             return [self.confirm_target[0], self.confirm_target[1], self.safe_altitude]
@@ -213,6 +214,7 @@ class CarlaMethodRunner:
         scenario=None,
         force_relay: bool = False,
         no_llm: bool = False,
+        step_delay: float = 0.0,
     ) -> dict[str, object]:
         weights = weights or FusionWeights(
             w_consistency=0.6,
@@ -365,6 +367,9 @@ class CarlaMethodRunner:
                     targets,
                 )
                 self.world.move_vehicle_toward(ground_target)
+
+            if step_delay > 0:
+                time.sleep(step_delay)
 
             totals["D"] += loss
             totals["energy"] += self._energy_for_roles(states, roles, targets, weights)
