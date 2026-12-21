@@ -246,14 +246,15 @@ class CarlaMethodRunner:
 
             if method == "proposed":
                 if not negotiated:
-                    used_llm = False
+                    llm_called = False
+                    accepted_from_llm = False
                     try:
                         changes = []
                         if not no_llm:
                             context = build_scene_context(states, roles, targets, links)
                             result = self.llm_negotiator.negotiate(context, known_agents=known_agents)
                             changes = result.get("role_changes", [])
-                            used_llm = True
+                            llm_called = True
                     except Exception:
                         changes = []
                     plan = self._validate_plan(
@@ -265,13 +266,14 @@ class CarlaMethodRunner:
                         targets,
                         allowed_roles=role_filter,
                     )
-                    if force_relay and (
-                        plan is None
-                        or not any(role == "relay" for role in plan.values())
+                    if plan is not None and (
+                        not force_relay
+                        or any(role == "relay" for role in plan.values())
                     ):
+                        accepted_from_llm = True
+                    else:
                         plan = self._fallback_plan(states, roles, links, weights, targets)
-                    elif plan is None:
-                        plan = self._fallback_plan(states, roles, links, weights, targets)
+                        accepted_from_llm = False
                     if plan is not None:
                         roles = plan
                         negotiated = True
@@ -291,10 +293,10 @@ class CarlaMethodRunner:
                                 if relay_link_loss is not None
                                 else None
                             ),
-                            "llm_used": used_llm,
-                            "llm_changes": changes if used_llm else "fallback",
+                            "llm_used": accepted_from_llm,
+                            "llm_changes": changes if accepted_from_llm else "fallback",
                         }
-                        if used_llm:
+                        if llm_called:
                             totals["llm_calls"] += 1
                         totals["messages"] += 1
                         totals["bytes"] += 165
@@ -327,7 +329,8 @@ class CarlaMethodRunner:
                 totals["bytes"] += self.full_bytes
             elif method == "fixed_threshold":
                 if not negotiated and loss > 0.5:
-                    used_llm = False
+                    llm_called = False
+                    accepted_from_llm = False
                     try:
                         plan = None
                         if not no_llm:
@@ -343,16 +346,16 @@ class CarlaMethodRunner:
                                 require_positive_score=False,
                             allowed_roles=role_filter,
                             )
-                            used_llm = True
+                            llm_called = True
+                            accepted_from_llm = plan is not None and (
+                                not force_relay
+                                or any(role == "relay" for role in plan.values())
+                            )
                     except Exception:
                         plan = None
-                    if force_relay and (
-                        plan is None
-                        or not any(role == "relay" for role in plan.values())
-                    ):
+                    if not accepted_from_llm:
                         plan = self._fallback_plan(states, roles, links, weights, targets)
-                    elif plan is None:
-                        plan = self._fallback_plan(states, roles, links, weights, targets)
+                        accepted_from_llm = False
                     if plan is not None:
                         roles = plan
                         negotiated = True
@@ -363,7 +366,7 @@ class CarlaMethodRunner:
                         if relay_name is not None:
                             link = links.get((relay_name, self.ground_name))
                             relay_link_loss = link.loss_prob if link is not None else None
-                        if used_llm:
+                        if llm_called:
                             totals["llm_calls"] += 1
                         totals["messages"] += 1
                         totals["bytes"] += 165

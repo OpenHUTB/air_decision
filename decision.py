@@ -117,10 +117,12 @@ class OllamaNegotiator:
         config: LLMConfig,
         base_url: str = "http://127.0.0.1:11434",
         transport: Callable[[str, dict[str, Any]], dict[str, Any]] | None = None,
+        allowed_roles: set[str] | None = None,
     ):
         self.config = config
         self.base_url = base_url.rstrip("/")
         self.transport = transport or self._post_json
+        self.allowed_roles = allowed_roles or {"search", "relay", "confirm", "return"}
 
     @staticmethod
     def _post_json(url: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -144,7 +146,9 @@ class OllamaNegotiator:
             "只能使用这些智能体名称："
             + ", ".join(sorted(known_agents))
             + "。只输出 JSON 对象，格式必须是 "
-            '{"role_changes":[{"agent":"名称","new_role":"search|relay|confirm|return"}]}。'
+            + '{"role_changes":[{"agent":"名称","new_role":"'
+            + "|".join(sorted(self.allowed_roles))
+            + '"}]}。'
             "输入："
             + json.dumps(context, ensure_ascii=False)
         )
@@ -164,7 +168,7 @@ class OllamaNegotiator:
                             },
                             "new_role": {
                                 "type": "string",
-                                "enum": ["search", "relay", "confirm", "return"],
+                                "enum": sorted(self.allowed_roles),
                             },
                         },
                         "required": ["agent", "new_role"],

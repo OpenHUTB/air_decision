@@ -57,7 +57,7 @@ def main():
     runner = CarlaMethodRunner(
         world,
         policy,
-        OllamaNegotiator(LLMConfig()),
+        OllamaNegotiator(LLMConfig(), allowed_roles={"search", "relay"}),
         drone_names=DRONES,
         confirm_target=[target_x[-1], ROAD_Y, 0.6],
     )
