@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -14,7 +15,7 @@ from ppo import PPONetwork, load_ppo_weights
 from scene_fusion import FusionWeights
 
 
-DRONES = (
+ALL_DRONES = (
     "SimpleFlight",
     "SimpleFlight2",
     "SimpleFlight3",
@@ -30,6 +31,12 @@ Y_OFFSETS = [-8.0, -4.0, 0.0, 4.0, 8.0]
 
 
 def main():
+    uav_count = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+    DRONES = ALL_DRONES[:uav_count]
+    initial_x = INITIAL_X[:uav_count]
+    target_x = TARGET_X[:uav_count]
+    y_offsets = Y_OFFSETS[:uav_count]
+
     world = CarlaAirWorld(drone_names=DRONES)
     world.connect()
     world.spawn_test_vehicle()
@@ -40,7 +47,7 @@ def main():
     for index, name in enumerate(DRONES):
         world.teleport_drone(
             name,
-            [INITIAL_X[index], ROAD_Y + Y_OFFSETS[index], BASE_ALT + ALT_STEP * index],
+            [initial_x[index], ROAD_Y + y_offsets[index], BASE_ALT + ALT_STEP * index],
         )
     world.teleport_vehicle([-12.0, ROAD_Y, 0.6], yaw=0.0)
 
@@ -52,11 +59,11 @@ def main():
         policy,
         OllamaNegotiator(LLMConfig()),
         drone_names=DRONES,
-        confirm_target=[TARGET_X[-1], ROAD_Y, 0.6],
+        confirm_target=[target_x[-1], ROAD_Y, 0.6],
     )
     scenario = default_scenario()
     scenario.targets = [
-        [TARGET_X[index], ROAD_Y + Y_OFFSETS[index], BASE_ALT + ALT_STEP * index]
+        [target_x[index], ROAD_Y + y_offsets[index], BASE_ALT + ALT_STEP * index]
         for index in range(len(DRONES))
     ]
 
