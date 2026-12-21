@@ -286,3 +286,26 @@ class CarlaAirWorld:
     def move_drone(self, name: str, target: list[float], speed: float = 5.0) -> None:
         x, y, z = self._carla_to_ned(target)
         self.drone_clients[name].moveToPositionAsync(x, y, z, speed, vehicle_name=name)
+
+    def teleport_drone(self, name: str, position: list[float]) -> None:
+        import airsim
+
+        x, y, z = self._carla_to_ned(position)
+        pose = airsim.Pose(
+            airsim.Vector3r(x, y, z),
+            airsim.Quaternionr(0.0, 0.0, 0.0, 1.0),
+        )
+        self.drone_clients[name].simSetVehiclePose(pose, True, vehicle_name=name)
+
+    def teleport_vehicle(self, position: list[float], yaw: float = 0.0) -> None:
+        import carla
+
+        vehicle = self.get_vehicle()
+        transform = vehicle.get_transform()
+        transform.location = carla.Location(
+            x=position[0],
+            y=position[1],
+            z=position[2],
+        )
+        transform.rotation.yaw = yaw
+        vehicle.set_transform(transform)

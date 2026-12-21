@@ -52,13 +52,14 @@ class CarlaMethodRunner:
         llm_negotiator,
         drone_names=("SimpleFlight", "SimpleFlight2"),
         ground_name="ugv_1",
+        confirm_target=None,
     ):
         self.world = world
         self.ppo_policy = ppo_policy
         self.llm_negotiator = llm_negotiator
         self.drone_names = tuple(drone_names)
         self.ground_name = ground_name
-        self.confirm_target = [40.0, 15.0, 0.0]
+        self.confirm_target = list(confirm_target) if confirm_target is not None else [40.0, 15.0, 0.0]
         self.full_messages = len(self.drone_names)
         self.full_bytes = self.full_messages * 165
 

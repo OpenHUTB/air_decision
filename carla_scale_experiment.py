@@ -23,6 +23,11 @@ DRONES = (
     "SimpleFlight5",
 )
 
+ROAD_Y = 69.7
+DRONE_ALT = 45.0
+INITIAL_X = [-8.0, 2.0, 12.0, 22.0, 32.0]
+TARGET_X = [24.0, 40.0, 56.0, 72.0, 88.0]
+
 
 def write_report(report: dict[str, object], results_dir: Path | None = None):
     results_dir = results_dir or (Path(__file__).parent / "results")
@@ -68,6 +73,11 @@ def main():
     print("taking off ...", flush=True)
     world.takeoff_all()
     print("takeoff done", flush=True)
+    world.set_vehicle_autopilot(False)
+    for index, name in enumerate(DRONES):
+        world.teleport_drone(name, [INITIAL_X[index], ROAD_Y, DRONE_ALT])
+    world.teleport_vehicle([-12.0, ROAD_Y, 0.6], yaw=0.0)
+    print("agents placed on safe road", flush=True)
 
     network = PPONetwork(9, 3, 64, seed=0)
     load_ppo_weights(network, Path(__file__).parent / "models" / "ppo_0.npz")
@@ -77,7 +87,10 @@ def main():
         policy,
         OllamaNegotiator(LLMConfig()),
         drone_names=DRONES,
+        confirm_target=[TARGET_X[-1], ROAD_Y, 0.6],
     )
+    scenario = default_scenario()
+    scenario.targets = [[x, ROAD_Y, DRONE_ALT] for x in TARGET_X]
 
     try:
         report = run_quant(
@@ -90,7 +103,7 @@ def main():
                 w_energy=0.1,
                 energy_per_meter=0.001,
             ),
-            scenario=default_scenario(),
+            scenario=scenario,
             run_kwargs={"force_relay": True},
         )
     finally:
