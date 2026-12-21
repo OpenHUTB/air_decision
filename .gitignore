@@ -22,4 +22,5 @@ Thumbs.db
 
 # 实验日志仅在本地保留，不提交到仓库
 logs/
+results/carla_demo_*.json
 
