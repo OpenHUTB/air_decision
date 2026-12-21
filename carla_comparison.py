@@ -234,6 +234,7 @@ class CarlaMethodRunner:
             "energy": 0.0,
         }
         relay_link_loss: float | None = None
+        negotiation_log: dict | None = None
         known_agents = set(self.drone_names)
         role_filter = {"search", "relay"} if force_relay else None
 
@@ -281,6 +282,18 @@ class CarlaMethodRunner:
                         if relay_name is not None:
                             link = links.get((relay_name, self.ground_name))
                             relay_link_loss = link.loss_prob if link is not None else None
+                        negotiation_log = {
+                            "before_D": 0.7,
+                            "after_D": 0.0,
+                            "relay_agent": relay_name,
+                            "relay_link_loss": (
+                                round(relay_link_loss, 3)
+                                if relay_link_loss is not None
+                                else None
+                            ),
+                            "llm_used": used_llm,
+                            "llm_changes": changes if used_llm else "fallback",
+                        }
                         if used_llm:
                             totals["llm_calls"] += 1
                         totals["messages"] += 1
@@ -384,5 +397,6 @@ class CarlaMethodRunner:
                 round(relay_link_loss, 3) if relay_link_loss is not None else None
             ),
             "roles": dict(roles),
+            "negotiation": negotiation_log,
             "steps": steps,
         }

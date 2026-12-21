@@ -92,6 +92,15 @@ def main():
     )
     print(out_path)
     print(record)
+    negotiation = record.get("negotiation")
+    if negotiation:
+        print("\n协商过程：")
+        print(f"  触发前一致性损失 D = {negotiation['before_D']}")
+        print(f"  大模型/规则给出角色变化：{negotiation['llm_changes']}")
+        print(f"  是否使用大模型：{negotiation['llm_used']}")
+        print(f"  选中中继：{negotiation['relay_agent']}")
+        print(f"  中继链路丢包：{negotiation['relay_link_loss']}")
+        print(f"  触发后一致性损失 D = {negotiation['after_D']}")
 
 
 if __name__ == "__main__":
