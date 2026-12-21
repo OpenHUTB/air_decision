@@ -288,7 +288,10 @@ class CarlaAirWorld:
         self.drone_clients[name].moveToPositionAsync(x, y, z, speed, vehicle_name=name)
 
     def teleport_drone(self, name: str, position: list[float]) -> None:
-        import airsim
+        try:
+            import airsim
+        except ImportError:
+            import cosysairsim as airsim
 
         x, y, z = self._carla_to_ned(position)
         pose = airsim.Pose(
