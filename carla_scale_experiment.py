@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 import csv
+import time
 from pathlib import Path
 
 from carla_air_env import CarlaAirWorld
 from carla_comparison import CarlaMethodRunner
-from carla_quant_experiment import run_quant
+from carla_quant_experiment import METHODS, summarize
 from config import LLMConfig, default_scenario
 from decision import OllamaNegotiator
 from policy import PPOControlPolicy
@@ -93,22 +94,34 @@ def main():
     scenario.targets = [[x, ROAD_Y, DRONE_ALT] for x in TARGET_X]
 
     try:
-        report = run_quant(
-            runner,
-            seeds=SEEDS,
-            steps=STEPS,
-            weights=FusionWeights(
-                w_consistency=0.7,
-                w_comm=0.2,
-                w_energy=0.1,
-                energy_per_meter=0.001,
-            ),
-            scenario=scenario,
-            run_kwargs={"force_relay": True},
+        weights = FusionWeights(
+            w_consistency=0.7,
+            w_comm=0.2,
+            w_energy=0.1,
+            energy_per_meter=0.001,
         )
+        rows = []
+        for method in METHODS:
+            records = []
+            for seed in SEEDS:
+                for index, name in enumerate(DRONES):
+                    world.teleport_drone(
+                        name,
+                        [INITIAL_X[index], ROAD_Y, DRONE_ALT],
+                    )
+                world.teleport_vehicle([-12.0, ROAD_Y, 0.6], yaw=0.0)
+                time.sleep(1.5)
+                record = runner.run(
+                    method,
+                    steps=STEPS,
+                    weights=weights,
+                    scenario=scenario,
+                    force_relay=True,
+                )
+                records.append(record)
+            rows.append({"name": method, **summarize(records)})
+        report = {"methods": rows}
     finally:
-        print("landing ...", flush=True)
-        world.land_all()
         world.destroy_test_vehicle()
 
     csv_path, md_path = write_report(report)
