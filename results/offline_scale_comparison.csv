@@ -1,0 +1,13 @@
+uavs,method,avg_D,avg_llm_calls,avg_bytes,avg_energy,avg_relay_link_loss
+2,proposed,0.0,1.0,165.0,0.096,0.05
+2,central_llm,0.0,16.0,5280.0,0.096,0.05
+2,periodic_full,0.7,0.0,5280.0,0.096,
+2,fixed_threshold,0.0,1.0,165.0,0.096,0.05
+3,proposed,0.0,1.0,165.0,0.128,0.05
+3,central_llm,0.0,16.0,7920.0,0.128,0.05
+3,periodic_full,0.7,0.0,7920.0,0.128,
+3,fixed_threshold,0.0,1.0,165.0,0.128,0.05
+5,proposed,0.0,1.0,165.0,0.192,0.05
+5,central_llm,0.0,16.0,13200.0,0.192,0.05
+5,periodic_full,0.7,0.0,13200.0,0.192,
+5,fixed_threshold,0.0,1.0,165.0,0.192,0.05
