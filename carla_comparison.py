@@ -93,7 +93,7 @@ class CarlaMethodRunner:
             return [
                 round((a[0] + b[0]) / 2.0, 2),
                 round((a[1] + b[1]) / 2.0, 2),
-                self.safe_altitude,
+                self.safe_altitude + 8.0,
             ]
         if role == "confirm":
             return [self.confirm_target[0], self.confirm_target[1], self.safe_altitude]

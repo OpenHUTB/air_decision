@@ -28,6 +28,7 @@ ROAD_Y = 69.7
 DRONE_ALT = 100.0
 INITIAL_X = [-8.0, 2.0, 12.0, 22.0, 32.0]
 TARGET_X = [24.0, 40.0, 56.0, 72.0, 88.0]
+Y_OFFSETS = [-8.0, -4.0, 0.0, 4.0, 8.0]
 
 
 def write_report(report: dict[str, object], results_dir: Path | None = None):
@@ -76,7 +77,10 @@ def main():
     print("takeoff done", flush=True)
     world.set_vehicle_autopilot(False)
     for index, name in enumerate(DRONES):
-        world.teleport_drone(name, [INITIAL_X[index], ROAD_Y, DRONE_ALT])
+        world.teleport_drone(
+            name,
+            [INITIAL_X[index], ROAD_Y + Y_OFFSETS[index], DRONE_ALT],
+        )
     world.teleport_vehicle([-12.0, ROAD_Y, 0.6], yaw=0.0)
     print("agents placed on safe road", flush=True)
 
@@ -91,7 +95,10 @@ def main():
         confirm_target=[TARGET_X[-1], ROAD_Y, 0.6],
     )
     scenario = default_scenario()
-    scenario.targets = [[x, ROAD_Y, DRONE_ALT] for x in TARGET_X]
+    scenario.targets = [
+        [TARGET_X[index], ROAD_Y + Y_OFFSETS[index], DRONE_ALT]
+        for index in range(len(DRONES))
+    ]
 
     try:
         weights = FusionWeights(
@@ -107,7 +114,7 @@ def main():
                 for index, name in enumerate(DRONES):
                     world.teleport_drone(
                         name,
-                        [INITIAL_X[index], ROAD_Y, DRONE_ALT],
+                        [INITIAL_X[index], ROAD_Y + Y_OFFSETS[index], DRONE_ALT],
                     )
                 world.teleport_vehicle([-12.0, ROAD_Y, 0.6], yaw=0.0)
                 time.sleep(1.5)
