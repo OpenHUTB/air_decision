@@ -53,6 +53,7 @@ class CarlaMethodRunner:
         drone_names=("SimpleFlight", "SimpleFlight2"),
         ground_name="ugv_1",
         confirm_target=None,
+        safe_altitude: float = 100.0,
     ):
         self.world = world
         self.ppo_policy = ppo_policy
@@ -60,6 +61,7 @@ class CarlaMethodRunner:
         self.drone_names = tuple(drone_names)
         self.ground_name = ground_name
         self.confirm_target = list(confirm_target) if confirm_target is not None else [40.0, 15.0, 0.0]
+        self.safe_altitude = safe_altitude
         self.full_messages = len(self.drone_names)
         self.full_bytes = self.full_messages * 165
 
@@ -88,10 +90,14 @@ class CarlaMethodRunner:
             other = next(item for item in self.drone_names if item != name)
             a = states[other].position
             b = states[self.ground_name].position
-            return [round((a[i] + b[i]) / 2.0, 2) for i in range(3)]
+            return [
+                round((a[0] + b[0]) / 2.0, 2),
+                round((a[1] + b[1]) / 2.0, 2),
+                self.safe_altitude,
+            ]
         if role == "confirm":
-            return list(self.confirm_target)
-        return [0.0, 0.0, -20.0]
+            return [self.confirm_target[0], self.confirm_target[1], self.safe_altitude]
+        return [0.0, 0.0, self.safe_altitude]
 
     def _links(self, states: dict, scenario, seed: int) -> dict:
         provider = None
@@ -145,6 +151,7 @@ class CarlaMethodRunner:
         weights: FusionWeights,
         targets: dict[str, list[float]],
         require_positive_score: bool = True,
+        allowed_roles: set[str] | None = None,
     ) -> dict[str, str] | None:
         candidate = dict(roles)
         for change in changes:
@@ -153,6 +160,8 @@ class CarlaMethodRunner:
             if agent not in states:
                 return None
             if new_role not in {"search", "relay", "confirm", "return"}:
+                return None
+            if allowed_roles is not None and new_role not in allowed_roles:
                 return None
             candidate[agent] = new_role
         if check_hard_constraints(states, candidate, weights):
@@ -224,6 +233,7 @@ class CarlaMethodRunner:
         }
         relay_link_loss: float | None = None
         known_agents = set(self.drone_names)
+        role_filter = {"search", "relay"} if force_relay else None
 
         for step in range(steps):
             states = self.world.carla_states()
@@ -243,7 +253,15 @@ class CarlaMethodRunner:
                             used_llm = True
                     except Exception:
                         changes = []
-                    plan = self._validate_plan(changes, states, roles, links, weights, targets)
+                    plan = self._validate_plan(
+                        changes,
+                        states,
+                        roles,
+                        links,
+                        weights,
+                        targets,
+                        allowed_roles=role_filter,
+                    )
                     if force_relay and (
                         plan is None
                         or not any(role == "relay" for role in plan.values())
@@ -308,6 +326,7 @@ class CarlaMethodRunner:
                                 weights,
                                 targets,
                                 require_positive_score=False,
+                            allowed_roles=role_filter,
                             )
                             used_llm = True
                     except Exception:
