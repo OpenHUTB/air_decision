@@ -69,6 +69,18 @@ def write_report(report: dict[str, object], results_dir: Path | None = None):
     return csv_path, md_path
 
 
+def deploy_drones(world: CarlaAirWorld, initial_positions: dict[str, list[float]]) -> None:
+    # 先原地爬升到各自安全高度，等待稳定，再水平飞到起始位置。
+    for name, position in initial_positions.items():
+        state = world.drone_carla_state(name)
+        climb = [state.position[0], state.position[1], position[2]]
+        world.move_drone(name, climb, 4.0)
+        world.wait_for_arrival(name, climb, tol=2.0, timeout=60.0)
+    for name, position in initial_positions.items():
+        world.move_drone(name, position, 4.0)
+        world.wait_for_arrival(name, position, tol=2.0, timeout=60.0)
+
+
 def main():
     uav_count = int(sys.argv[1]) if len(sys.argv) > 1 else 3
     drones, initial_x, target_x, y_offsets = build_slices(uav_count)
@@ -83,9 +95,8 @@ def main():
     world.takeoff_all()
     world.set_vehicle_autopilot(False)
 
-    # 一次性初始布置，之后种子间用正常飞行返航复位。
-    for name, position in initial_positions.items():
-        world.teleport_drone(name, position)
+    # 完全用正常飞行完成初始布置，不瞬移。
+    deploy_drones(world, initial_positions)
     world.teleport_vehicle([-12.0, ROAD_Y, 0.6], yaw=0.0)
 
     network = PPONetwork(9, 3, 64, seed=0)
