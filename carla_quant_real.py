@@ -36,11 +36,11 @@ def build_slices(uav_count: int):
     return ALL_DRONES[:uav_count], INITIAL_X[:uav_count], TARGET_X[:uav_count], Y_OFFSETS[:uav_count]
 
 
-def write_report(report: dict[str, object], results_dir: Path | None = None):
+def write_report(report: dict[str, object], uav_count: int, results_dir: Path | None = None):
     results_dir = results_dir or (Path(__file__).parent / "results")
     results_dir.mkdir(exist_ok=True)
-    csv_path = results_dir / "carla_quant_real_comparison.csv"
-    md_path = results_dir / "carla_quant_real_comparison.md"
+    csv_path = results_dir / f"carla_quant_real_comparison_{uav_count}.csv"
+    md_path = results_dir / f"carla_quant_real_comparison_{uav_count}.md"
     fields = [
         "name", "samples", "avg_steps", "avg_D", "avg_llm_calls",
         "avg_messages", "avg_bytes", "avg_energy", "avg_relay_link_loss",
@@ -143,7 +143,7 @@ def main():
     finally:
         world.destroy_test_vehicle()
 
-    csv_path, md_path = write_report(report)
+    csv_path, md_path = write_report(report, uav_count)
     print(f"csv: {csv_path}")
     print(f"md: {md_path}")
 
