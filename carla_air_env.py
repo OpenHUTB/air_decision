@@ -287,6 +287,35 @@ class CarlaAirWorld:
         x, y, z = self._carla_to_ned(target)
         self.drone_clients[name].moveToPositionAsync(x, y, z, speed, vehicle_name=name)
 
+    def wait_for_arrival(
+        self,
+        name: str,
+        target: list[float],
+        tol: float = 2.0,
+        timeout: float = 30.0,
+    ) -> bool:
+        import math
+
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            state = self.drone_carla_state(name)
+            distance = math.dist(state.position, target)
+            if distance <= tol:
+                return True
+            time.sleep(0.5)
+        return False
+
+    def return_to_start(
+        self,
+        drone_positions: dict[str, list[float]],
+        tol: float = 2.0,
+        timeout: float = 30.0,
+    ) -> None:
+        for name, position in drone_positions.items():
+            self.move_drone(name, position, 4.0)
+        for name, position in drone_positions.items():
+            self.wait_for_arrival(name, position, tol=tol, timeout=timeout)
+
     def teleport_drone(self, name: str, position: list[float]) -> None:
         try:
             import airsim
